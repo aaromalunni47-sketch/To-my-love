@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Love</title>
+    <style>
+        :root {
+            --wine-red: #5e0b15;
+            --deep-burgundy: #1a0205;
+            --gold: #d4af37;
+            --cream: #fff5e6;
+            --wine-glow: rgba(212, 175, 55, 0.3);
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            background: var(--deep-burgundy);
+            color: var(--cream);
+            font-family: 'Georgia', serif;
+            overflow-x: hidden;
+        }
+
+        /* --- BACKGROUND PARTICLES --- */
+        #sparkle-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .sparkle {
+            position: absolute;
+            background: var(--gold);
+            border-radius: 50%;
+            opacity: 0.6;
+            animation: rise 10s linear infinite;
+        }
+
+        @keyframes rise {
+            0% { transform: translateY(110vh) scale(0); opacity: 0; }
+            50% { opacity: 0.8; }
+            100% { transform: translateY(-10vh) scale(1.2); opacity: 0; }
+        }
+
+        /* --- PAGE 1: LANDING --- */
+        #page1 {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background: radial-gradient(circle, #4a060f 0%, #1a0205 100%);
+            position: fixed;
+            width: 100%;
+            z-index: 100;
+            transition: transform 1.5s cubic-bezier(0.77, 0, 0.175, 1);
+        }
+
+        .love-button {
+            padding: 25px 60px;
+            font-size: 24px;
+            background: rgba(94, 11, 21, 0.6);
+            color: var(--gold);
+            border: 1.5px solid var(--gold);
+            border-radius: 2px;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 5px;
+            transition: all 0.5s;
+            backdrop-filter: blur(5px);
+        }
+
+        .love-button:hover {
+            background: var(--gold);
+            color: var(--deep-burgundy);
+            box-shadow: 0 0 40px var(--wine-glow);
+        }
+
+        /* --- PAGE 2: THE EXPERIENCE --- */
+        #page2 {
+            position: relative;
+            z-index: 2;
+            padding-top: 100vh;
+            opacity: 0;
+            transition: opacity 2s;
+        }
+
+        /* QUOTE SECTION */
+        .intro-quote-card {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 120px 40px 60px;
+            text-align: center;
+        }
+
+        .quote-box {
+            border-top: 1px solid var(--gold);
+            border-bottom: 1px solid var(--gold);
+            padding: 40px 20px;
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .intro-quote-card p {
+            font-size: 1.6rem;
+            line-height: 2;
+            font-style: italic;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.1);
+            margin: 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 3.5rem;
+            color: var(--gold);
+            margin: 100px 0 50px;
+            font-family: 'Times New Roman', serif;
+            letter-spacing: 8px;
+            text-transform: uppercase;
+        }
+
+        /* ROW 1: ANTI-GRAVITY FLOATING */
+        .memory-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 40px;
+            padding: 40px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .floating-pic {
+            width: 300px;
+            height: 400px;
+            object-fit: cover;
+            border-radius: 4px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.8);
+            animation: drift 7s ease-in-out infinite alternate;
+        }
+
+        @keyframes drift {
+            from { transform: translateY(0) rotate(-2deg); }
+            to { transform: translateY(-40px) rotate(2deg); }
+        }
+
+        /* ROW 2: GOLD FRAMES */
+        .framed-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 60px;
+            max-width: 1200px;
+            margin: 100px auto;
+            padding: 40px;
+        }
+
+        .gold-frame {
+            border: 15px solid #d4af37;
+            border-image: linear-gradient(45deg, #8a6d3b, #d4af37, #fdf5e6, #d4af37, #8a6d3b) 1;
+            padding: 10px;
+            background: #000;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.9);
+            transition: 0.5s;
+        }
+
+        .gold-frame:hover {
+            transform: scale(1.05) translateY(-10px);
+        }
+
+        .gold-frame img { width: 100%; height: auto; display: block; }
+
+        /* FINAL FOOTER */
+        .final-quote-wrap {
+            padding: 150px 20px;
+            text-align: center;
+        }
+
+        .final-quote {
+            font-size: 3rem;
+            color: var(--gold);
+            font-family: 'Brush Script MT', cursive;
+            animation: glow 3s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from { text-shadow: 0 0 10px var(--wine-glow); }
+            to { text-shadow: 0 0 30px var(--gold); }
+        }
+
+        /* STATE CONTROL */
+        .revealed #page1 { transform: translateY(-100%); }
+        .revealed #page2 { opacity: 1; padding-top: 0; }
+
+        @media (max-width: 768px) {
+            .section-title { font-size: 2.2rem; }
+            .floating-pic { width: 90%; height: auto; }
+            .intro-quote-card p { font-size: 1.2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="sparkle-container"></div>
+
+    <div id="page1">
+        <button class="love-button" onclick="openVault()">For my ❤️</button>
+    </div>
+
+    <div id="page2">
+        <div class="intro-quote-card">
+            <div class="quote-box">
+                <p>"Thank you for being my rock, my laughter, and my home. Every moment with you feels like a dream I never want to wake up from. Thank you for staying by my side through everything."</p>
+            </div>
+        </div>
+
+        <h2 class="section-title">Our Memories</h2>
+        
+        <div class="memory-row" id="row1"></div>
+
+        <h2 class="section-title">Framed Forever</h2>
+        
+        <div class="framed-gallery" id="row2"></div>
+
+        <div class="final-quote-wrap">
+            <p class="final-quote">"Where there is love, there is life."</p>
+        </div>
+    </div>
+
+    <script>
+        // 1. Particle Generator (Golden Wine Sparkles)
+        const sparkleBox = document.getElementById('sparkle-container');
+        for (let i = 0; i < 60; i++) {
+            const sparkle = document.createElement('div');
+            sparkle.className = 'sparkle';
+            sparkle.style.width = Math.random() * 4 + 'px';
+            sparkle.style.height = sparkle.style.width;
+            sparkle.style.left = Math.random() * 100 + '%';
+            sparkle.style.animationDelay = Math.random() * 15 + 's';
+            sparkle.style.animationDuration = (7 + Math.random() * 12) + 's';
+            sparkleBox.appendChild(sparkle);
+        }
+
+        // 2. Reveal Logic
+        function openVault() {
+            document.body.classList.add('revealed');
+            window.scrollTo(0, 0);
+            // Allow scrolling once opened
+            setTimeout(() => {
+                document.body.style.overflowY = 'auto';
+            }, 1000);
+        }
+
+        // 3. Photo Injection (Using images/1.jpg through images/12.jpg)
+        const row1 = document.getElementById('row1');
+        const row2 = document.getElementById('row2');
+
+        // First 6: Floating
+        for (let i = 1; i <= 6; i++) {
+            const img = document.createElement('img');
+            img.src = `images/${i}.jpeg`; 
+            img.alt = "Memory";
+            img.className = 'floating-pic';
+            img.style.animationDelay = (i * 0.8) + 's';
+            row1.appendChild(img);
+        }
+
+        // Next 6: Framed
+        for (let i = 7; i <= 12; i++) {
+            const frame = document.createElement('div');
+            frame.className = 'gold-frame';
+            const img = document.createElement('img');
+            img.src = `images/${i}.jpeg`;
+            img.alt = "Framed Memory";
+            frame.appendChild(img);
+            row2.appendChild(frame);
+        }
+    </script>
+</body>
+</html>
